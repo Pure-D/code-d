@@ -27,6 +27,10 @@ code-d and serve-d
 </tr>
 </table>
 
+# 0.25.2
+
+- CI/CD: Release job got the `id-token` permission (necessary for trusted publishing)
+
 # 0.25.1
 
 - Support for trusted publishing (VS Marketplace)
