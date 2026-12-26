@@ -27,6 +27,12 @@ code-d and serve-d
 </tr>
 </table>
 
+# 0.25.1
+
+- Support for trusted publishing (VS Marketplace)
+  - No more dependency on an ever-expiring personal access token
+- QoL improvements for CI/CD pipelines
+
 # 0.25.0
 
 ## IDE Features
