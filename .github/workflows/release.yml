@@ -48,7 +48,7 @@ jobs:
             - name: Publish to Visual Studio Marketplace
               uses: HaaLeo/publish-vscode-extension@f72f8a435f000ee1119a21d8344a492cb3f116e7
               with:
-                  pat: ${{ secrets.VS_MARKETPLACE_TOKEN }}
+                  trustedPublishing: true
                   registryUrl: https://marketplace.visualstudio.com
                   extensionFile: ${{ steps.build-vsix.outputs.vsixPath }}
 
