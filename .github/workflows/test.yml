@@ -1,7 +1,7 @@
 name: Tests
 on:
     push:
-        tags-ignore: *
+        tags-ignore: ['**']
 
 jobs:
     npm_test:
