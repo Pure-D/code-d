@@ -981,10 +981,10 @@ async function preStartup(context: vscode.ExtensionContext) {
 		let updateFun = origUpdateFun;
 
 		updateFun = async function (env: NodeJS.ProcessEnv): Promise<boolean | undefined | "retry"> {
-			const [isBlocked, lock] = await acquireInstallLock("serve-d", context);
+			const [acquired, lock] = await acquireInstallLock("serve-d", context);
 			try {
 				context.subscriptions.push(lock);
-				if (isBlocked) {
+				if (!acquired) {
 					return await waitForOtherInstanceInstall("serve-d", context, force).then((doUpdate) =>
 						doUpdate ? origUpdateFun(env) : "retry",
 					);
