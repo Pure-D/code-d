@@ -1,63 +1,63 @@
 name: Release vsix to OpenVSX and VSCode marketplace
 on:
-    release:
-        types: [published]
-    workflow_dispatch:
+  release:
+    types: [published]
+  workflow_dispatch:
 
 jobs:
-    release:
-        name: "Release"
-        runs-on: ubuntu-latest
-        permissions:
-          contents: write
-          id-token: write
-        steps:
-            - uses: actions/checkout@v7
-              with:
-                  submodules: true
+  release:
+    name: "Release"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          submodules: true
 
-            - name: Set up Node.js
-              uses: actions/setup-node@v7
-              with:
-                  node-version: 22.x
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22.x
 
-            - name: Set up AdvanceCOMP
-              run: |
-                  export DEBIAN_FRONTEND=noninteractive
-                  sudo apt-get update
-                  sudo apt-get -y install advancecomp
+      - name: Set up AdvanceCOMP
+        run: |
+          export DEBIAN_FRONTEND=noninteractive
+          sudo apt-get update
+          sudo apt-get -y install advancecomp
 
-            - name: Install dependencies
-              run: npm install
+      - name: Install dependencies
+        run: npm install
 
-            - name: Run TypeScript compiler
-              run: npx tsc
+      - name: Run TypeScript compiler
+        run: npx tsc
 
-            - name: Build VSIX bundle
-              uses: HaaLeo/publish-vscode-extension@f72f8a435f000ee1119a21d8344a492cb3f116e7 # == v2.2.0
-              id: build-vsix
-              with:
-                  dryRun: true
-                  pat: 'stub'
+      - name: Build VSIX bundle
+        uses: HaaLeo/publish-vscode-extension@f72f8a435f000ee1119a21d8344a492cb3f116e7 # == v2.2.0
+        id: build-vsix
+        with:
+          dryRun: true
+          pat: 'stub'
 
-            - name: Recompress VSIX bundle
-              run: advzip -z4 ${{ steps.build-vsix.outputs.vsixPath }}
+      - name: Recompress VSIX bundle
+        run: advzip -z4 ${{ steps.build-vsix.outputs.vsixPath }}
 
-            - name: Publish to Open VSX Registry
-              uses: HaaLeo/publish-vscode-extension@f72f8a435f000ee1119a21d8344a492cb3f116e7
-              with:
-                  pat: ${{ secrets.OPEN_VSX_TOKEN }}
-                  extensionFile: ${{ steps.build-vsix.outputs.vsixPath }}
+      - name: Publish to Open VSX Registry
+        uses: HaaLeo/publish-vscode-extension@f72f8a435f000ee1119a21d8344a492cb3f116e7
+        with:
+          pat: ${{ secrets.OPEN_VSX_TOKEN }}
+          extensionFile: ${{ steps.build-vsix.outputs.vsixPath }}
 
-            - name: Publish to Visual Studio Marketplace
-              uses: HaaLeo/publish-vscode-extension@f72f8a435f000ee1119a21d8344a492cb3f116e7
-              with:
-                  trustedPublishing: true
-                  registryUrl: https://marketplace.visualstudio.com
-                  extensionFile: ${{ steps.build-vsix.outputs.vsixPath }}
+      - name: Publish to Visual Studio Marketplace
+        uses: HaaLeo/publish-vscode-extension@f72f8a435f000ee1119a21d8344a492cb3f116e7
+        with:
+          trustedPublishing: true
+          registryUrl: https://marketplace.visualstudio.com
+          extensionFile: ${{ steps.build-vsix.outputs.vsixPath }}
 
-            - name: Upload VSIX file to release page on GitHub
-              uses: djn24/add-asset-to-release@dc65328ec8f76d54e5e71d930011a1da182a8406 # == v2
-              with:
-                  token: ${{secrets.GITHUB_TOKEN}}
-                  path: ${{ steps.build-vsix.outputs.vsixPath }}
+      - name: Upload VSIX file to release page on GitHub
+        uses: djn24/add-asset-to-release@dc65328ec8f76d54e5e71d930011a1da182a8406 # == v2
+        with:
+          token: ${{secrets.GITHUB_TOKEN}}
+          path: ${{ steps.build-vsix.outputs.vsixPath }}
