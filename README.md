@@ -45,9 +45,9 @@ _[become a sponsor](https://github.com/sponsors/WebFreak001)_
 
 ### Development
 
-Thanks to @Hackerpilot for his great IDE software that serve-d built upon.
+Thanks to [@Hackerpilot](<https://github.com/Hackerpilot>) for his great IDE software that serve-d built upon.
 
-Thanks to the D package registry, especially @s-ludwig for their great package manager and library "dub".
+Thanks to the D package registry, especially [@s-ludwig](<https://github.com/s-ludwig>), for their great package manager and library "dub".
 
 Thanks to all contributors to [code-d](https://github.com/Pure-D/code-d/graphs/contributors) and [serve-d](https://github.com/Pure-D/serve-d/graphs/contributors).
 
