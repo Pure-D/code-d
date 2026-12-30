@@ -1,4 +1,5 @@
 #!/usr/bin/env sh
+set -e
 if [ -z ${PODMAN+x} ]; then
 	PODMAN=podman
 fi
