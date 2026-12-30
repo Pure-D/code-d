@@ -1,8 +1,8 @@
 name: Tests
 on:
-    push:
-        branches: ['**']
-        tags-ignore: ['**']
+  push:
+    branches: ["**"]
+    tags-ignore: ["**"]
 
 jobs:
   npm_test:
@@ -43,9 +43,9 @@ jobs:
       - name: Test grammar
         if: startsWith(matrix.os, 'ubuntu')
         run: npm run grammar
-      
+
       - name: Build VSIX bundle
         uses: HaaLeo/publish-vscode-extension@f72f8a435f000ee1119a21d8344a492cb3f116e7 # == v2.2.0
         with:
           dryRun: true
-          pat: 'stub'
+          pat: "stub"

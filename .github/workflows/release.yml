@@ -38,7 +38,7 @@ jobs:
         id: build-vsix
         with:
           dryRun: true
-          pat: 'stub'
+          pat: "stub"
 
       - name: Recompress VSIX bundle
         run: advzip -z4 ${{ steps.build-vsix.outputs.vsixPath }}

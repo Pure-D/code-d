@@ -1,12 +1,11 @@
 name: Publish nightly release on GitHub
 on:
   schedule:
-    - cron: '0 0 * * *'
-      timezone: 'UTC'
+    - cron: "0 0 * * *"
+      timezone: "UTC"
   workflow_dispatch:
 
 jobs:
-
   bump_tag:
     name: Bump Git tag
     runs-on: ubuntu-latest
@@ -46,7 +45,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 22.x
-      
+
       - name: Set up AdvanceCOMP
         run: |
           export DEBIAN_FRONTEND=noninteractive
@@ -71,9 +70,9 @@ jobs:
         id: build-vsix
         with:
           dryRun: true
-          pat: 'stub'
+          pat: "stub"
           preRelease: true
-      
+
       - name: Recompress VSIX bundle
         run: advzip -z4 ${{ steps.build-vsix.outputs.vsixPath }}
 
